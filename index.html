@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendario Dinámico UI - PWD</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="calendario-wrapper">
+
+    <!-- Cabecera: botones de navegación + nombre del mes -->
+    <div class="cabecera-mes">
+      <button id="btnAnterior">&#8249;</button>
+      <h2 id="nombreMes"></h2>
+      <button id="btnSiguiente">&#8250;</button>
+    </div>
+
+    <!-- Fila fija con los nombres de los días de la semana -->
+    <div class="dias-semana">
+      <div>Dom</div>
+      <div>Lun</div>
+      <div>Mar</div>
+      <div>Mié</div>
+      <div>Jue</div>
+      <div>Vie</div>
+      <div>Sáb</div>
+    </div>
+
+    <!-- Acá script.js va a insertar los días dinámicamente -->
+    <div id="contenedorDias" class="calendario-grid"></div>
+
+    <!-- Zona para mostrar el detalle del hito si hacés click en un día -->
+    <div id="infoHito" class="info-hito oculto"></div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

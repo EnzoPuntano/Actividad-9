@@ -1,0 +1,139 @@
+/* ==========================================
+   styles.css - Calendario Dinámico PWD
+   ========================================== */
+
+/* Centramos todo en la pantalla */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Caja principal del calendario */
+.calendario-wrapper {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 450px;
+  padding: 20px;
+  border: 2px solid #47a9ff;
+box-shadow: 0 0 12px #47a9ff;
+}
+
+/* ---- CABECERA: título del mes + botones ---- */
+.cabecera-mes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.cabecera-mes h2 {
+  color: #1a0dab;
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+/* Botones < y > para cambiar de mes */
+.cabecera-mes button {
+  background: none;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: #1a0dab;
+  transition: background 0.2s ease;
+}
+
+.cabecera-mes button:hover {
+  background-color: #ebf4ff;
+}
+
+/* ---- FILA DE NOMBRES DE DÍAS (Dom, Lun...) ---- */
+/*
+  display: grid + grid-template-columns: repeat(7, 1fr)
+  significa: dividí el espacio en 7 columnas iguales (1fr = 1 fracción del espacio total)
+*/
+.dias-semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-weight: bold;
+  color: #4a5568;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+}
+
+/* ---- GRILLA PRINCIPAL DE LOS DÍAS ---- */
+.calendario-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  height: 294px;
+}
+
+/* CELDAS (días y espacios vacíos)
+*/
+.dia-celda,
+.dia-vacio {
+  /* Sacamos aspect-ratio porque ahora el alto lo controla el grid con grid-template-rows */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  border-radius: 6px;
+}
+
+/* Celda de día normal */
+.dia-celda {
+  background-color: #edf2f7;
+  color: #2d3748;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.dia-celda:hover {
+  background-color: #cbd5e0;
+}
+
+/* El día de hoy: se pinta de azul */
+.hoy {
+  background-color: #3182ce !important;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* Días con hito/evento: se pintan de rojo */
+.evento-marcado {
+  background-color: #e53e3e !important;
+  color: #ffffff;
+  font-weight: bold;
+  border: 2px solid #9b2c2c;
+}
+
+/* Si un día es HOY y además tiene evento, lo mostramos en verde */
+.hoy.evento-marcado {
+  background-color: #276749 !important;
+  border-color: #1c4532 !important;
+}
+
+/* ---- CUADRO DE INFO DEL HITO (aparece al hacer click) ---- */
+.info-hito {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background-color: #fff5f5;
+  border-left: 4px solid #e53e3e;
+  border-radius: 6px;
+  color: #742a2a;
+  font-size: 0.9rem;
+}
+
+/* Clase para ocultar el cuadro cuando no hay nada seleccionado */
+.oculto {
+  display: none;
+}
